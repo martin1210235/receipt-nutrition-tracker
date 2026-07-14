@@ -8,5 +8,4 @@ rapidfuzz
 httpx
 python-multipart
 pyyaml
-streamlit
 pytest

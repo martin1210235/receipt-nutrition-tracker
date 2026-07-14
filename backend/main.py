@@ -5,12 +5,14 @@ from pathlib import Path
 
 import yaml
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from backend.database import SessionLocal, init_db
 from backend.models import UserProfile
 from backend.routers import consumption, nutrition_router, receipts
 
 CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "profile.yaml"
+WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def _seed_user_profile() -> None:
@@ -51,3 +53,7 @@ app.include_router(nutrition_router.router)
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# Mounted last so it only catches paths not already handled by the routers above.
+app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")

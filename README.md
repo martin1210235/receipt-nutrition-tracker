@@ -9,7 +9,7 @@ producto contra Open Food Facts, y va restando existencias y sumando calorías/m
 dices lo que te vas comiendo.
 
 ![Estado](https://img.shields.io/badge/estado-MVP%20en%20desarrollo-yellow)
-![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20Streamlit-0a7)
+![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20web%20m%C3%B3vil-0a7)
 ![OCR](https://img.shields.io/badge/OCR-Tesseract-blueviolet)
 ![Nutrición](https://img.shields.io/badge/datos-Open%20Food%20Facts-success)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
@@ -46,15 +46,18 @@ flowchart LR
 ```
 receipt-nutrition-tracker/
 ├── backend/
-│   ├── main.py                 # FastAPI app
+│   ├── main.py                 # FastAPI app (sirve tanto la API como la web estática)
 │   ├── models.py                # Product, Receipt, ReceiptItem, ConsumptionEvent, UserProfile
 │   ├── ocr.py                    # Tesseract + parsing de líneas de ticket
 │   ├── matching.py               # Fuzzy match local + fallback a Open Food Facts
 │   ├── openfoodfacts_client.py   # Cliente de la API de Open Food Facts
 │   ├── nutrition.py              # Cálculo de calorías/macros y balance diario
 │   └── routers/                  # Endpoints: receipts, consumption, nutrition
-├── frontend/
-│   └── app_streamlit.py          # UI: subir ticket, ver despensa, balance diario
+├── web/
+│   ├── index.html                 # Página única: escanear / despensa / balance de hoy
+│   ├── style.css                  # Diseño mobile-first, claro/oscuro automático
+│   ├── app.js                     # Llamadas a la API (fetch), sin frameworks
+│   └── manifest.json              # Permite "Añadir a pantalla de inicio" en el móvil
 ├── config/
 │   └── profile.yaml               # Tus objetivos calóricos y restricciones
 ├── docs/
@@ -72,12 +75,15 @@ pip install -r requirements.txt
 # Tesseract debe estar instalado en el sistema (macOS):
 brew install tesseract tesseract-lang   # tesseract-lang añade el paquete de checo (ces)
 
-# Terminal 1: backend
 uvicorn backend.main:app --reload
-
-# Terminal 2: frontend
-streamlit run frontend/app_streamlit.py
 ```
+
+Abre **http://localhost:8000** en el navegador (del portátil o del móvil, si están en la misma
+red usando la IP del Mac en vez de `localhost`). Un único proceso sirve la API y la página.
+
+📱 **Desde el móvil**: abre la URL en Safari/Chrome y usa "Añadir a pantalla de inicio" — queda
+como un icono más, a pantalla completa, sin barra de navegador. El botón de subir foto abre
+directamente la cámara del teléfono.
 
 Edita `config/profile.yaml` con tus objetivos calóricos antes del primer arranque; el backend
 siembra tu perfil de usuario a partir de ese fichero.
@@ -88,6 +94,7 @@ siembra tu perfil de usuario a partir de ese fichero.
 - [x] Fuzzy matching contra Open Food Facts con caché local
 - [x] Registro de consumo y descuento de existencias
 - [x] Balance diario de calorías y macros
+- [x] Web móvil de una sola página (escanear / despensa / balance), instalable en pantalla de inicio
 - [ ] Validado con tickets reales checos (Albert/Billa/Lidl/Tesco) — **pendiente**
 - [ ] Recomendaciones de compra semanales — Fase 2
 

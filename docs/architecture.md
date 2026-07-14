@@ -6,9 +6,13 @@ El objetivo original (app móvil nativa + catálogo completo de supermercados de
 recomendaciones semanales por IA) se ha recortado deliberadamente para un MVP validable en
 semanas por una sola persona:
 
-- **App móvil nativa → web app local** (FastAPI + Streamlit). Un teléfono puede subir la foto
-  igualmente desde el navegador; evita el coste de mantener Swift/Kotlin o React Native para
-  validar la idea.
+- **App móvil nativa → web app servida por el propio backend** (FastAPI sirviendo HTML/CSS/JS
+  estático en `web/`, sin build ni frameworks). Un teléfono sube la foto igual desde el
+  navegador (botón que abre la cámara vía `<input type="file" capture="environment">`), y con
+  "Añadir a pantalla de inicio" se comporta como una app instalada. Evita el coste de mantener
+  Swift/Kotlin o React Native para validar la idea, y evita también levantar un segundo proceso
+  (Streamlit, usado en la primera iteración, quedó descartado al no aportar nada que un HTML
+  servido por el mismo FastAPI no resolviera mejor en móvil).
 - **Catálogo completo de supermercados de Praga → base propia incremental**, sembrada por
   búsqueda en Open Food Facts en el momento del escaneo, cacheada localmente. No existe una API
   pública de catálogos de Albert/Billa/Lidl/Tesco Chequia; construir y mantener ese dataset a
@@ -39,8 +43,8 @@ flowchart LR
 | `backend/openfoodfacts_client.py` | Busca productos por texto libre en Open Food Facts, filtrado por país |
 | `backend/matching.py` | Fuzzy-matching (rapidfuzz) contra productos ya cacheados localmente; si no hay match suficiente, consulta Open Food Facts y cachea el resultado como `Product` nuevo |
 | `backend/nutrition.py` | Calcula calorías/macros de cada consumo a partir de los valores por 100g del producto; agrega el balance diario |
-| `backend/main.py` + `routers/` | API REST (FastAPI) que expone escaneo de tickets, registro de consumo y balance diario |
-| `frontend/app_streamlit.py` | UI mínima: subir ticket, ver despensa (lo que queda), marcar consumo, ver balance de hoy |
+| `backend/main.py` + `routers/` | API REST (FastAPI) que expone escaneo de tickets, registro de consumo y balance diario, y monta `web/` como estático (una sola URL, un solo proceso) |
+| `web/index.html` + `app.js` + `style.css` | UI de una sola página: subir ticket con botón grande (abre cámara en móvil), ver despensa, marcar consumo, ver balance de hoy; mobile-first, sin frameworks ni build |
 
 ## Por qué SQLite y no Postgres
 
