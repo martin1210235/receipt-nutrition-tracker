@@ -1,0 +1,9 @@
+# User profile and nutrition goals. Edit this to match your own targets;
+# main.py seeds the DB from this file the first time the app starts.
+name: "Martin"
+daily_calorie_target: 2400
+daily_protein_target_g: 150
+daily_carbs_target_g: 280
+daily_fat_target_g: 80
+dietary_restrictions: []
+dislikes: []
