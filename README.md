@@ -2,111 +2,110 @@
 
 # 🧾 Receipt Nutrition Tracker
 
-**Foto al ticket de la compra, y la app sabe qué te queda por comer y cuántas calorías llevas hoy.**
+**Photograph your grocery receipt, and the app knows what is left in your kitchen and how many calories you have had today.**
 
-Proyecto personal para preparar el Erasmus: escanea el ticket del súper, identifica cada
-producto contra Open Food Facts, y va restando existencias y sumando calorías/macros conforme
-dices lo que te vas comiendo.
+A personal project built for a year abroad: scan the supermarket receipt, resolve every line
+against Open Food Facts, then draw down stock and add up calories and macros as you say what
+you have eaten.
 
-![Estado](https://img.shields.io/badge/estado-MVP%20en%20desarrollo-yellow)
-![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20web%20m%C3%B3vil-0a7)
+![Status](https://img.shields.io/badge/status-MVP%20in%20progress-yellow)
+![Stack](https://img.shields.io/badge/stack-FastAPI%20%2B%20mobile%20web-0a7)
 ![OCR](https://img.shields.io/badge/OCR-Tesseract-blueviolet)
-![Nutrición](https://img.shields.io/badge/datos-Open%20Food%20Facts-success)
-![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
+![Nutrition](https://img.shields.io/badge/data-Open%20Food%20Facts-success)
+![Licence](https://img.shields.io/badge/licence-MIT-blue)
 
 </div>
 
 ---
 
-## 🎯 Qué es
+## 🎯 What it is
 
-Un sistema de dos piezas:
+Two pieces:
 
-1. **Escaneo de tickets**: foto → OCR → líneas de artículos → fuzzy match contra productos
-   conocidos (o búsqueda en Open Food Facts si no hay match).
-2. **Seguimiento de consumo**: le dices a la app qué y cuánto te has comido de lo que compraste,
-   y calcula calorías/macros automáticamente a partir de los datos nutricionales del producto.
+1. **Receipt scanning**: photo → OCR → item lines → fuzzy match against known products, falling
+   back to an Open Food Facts lookup when nothing matches locally.
+2. **Consumption tracking**: you tell the app what and how much you ate of what you bought, and
+   it works out calories and macros from the product's nutritional data.
 
-Ver el análisis de viabilidad y las decisiones de scope en
-[docs/architecture.md](docs/architecture.md).
+The feasibility analysis and the scope decisions are written up in
+[docs/architecture.md](docs/architecture.md) (in Spanish).
 
-## 🔄 El flujo
+## 🔄 The flow
 
 ```mermaid
 flowchart LR
-    photo["📷 Foto del ticket"] --> ocr["🔤 OCR"]
-    ocr --> match["🔍 Match con<br/>Open Food Facts"]
+    photo["📷 Receipt photo"] --> ocr["🔤 OCR"]
+    ocr --> match["🔍 Match against<br/>Open Food Facts"]
     match --> db[("🗄️ SQLite")]
-    db -->|"me comí X"| consume["🍽️ Registro de consumo"]
-    consume --> balance["📊 Balance diario<br/>de calorías"]
+    db -->|"I ate X"| consume["🍽️ Consumption event"]
+    consume --> balance["📊 Daily calorie<br/>balance"]
 ```
 
-## 📁 Estructura
+## 📁 Layout
 
 ```
 receipt-nutrition-tracker/
 ├── backend/
-│   ├── main.py                 # FastAPI app (sirve tanto la API como la web estática)
-│   ├── models.py                # Product, Receipt, ReceiptItem, ConsumptionEvent, UserProfile
-│   ├── ocr.py                    # Tesseract + parsing de líneas de ticket
-│   ├── matching.py               # Fuzzy match local + fallback a Open Food Facts
-│   ├── openfoodfacts_client.py   # Cliente de la API de Open Food Facts
-│   ├── nutrition.py              # Cálculo de calorías/macros y balance diario
+│   ├── main.py                   # FastAPI app (serves both the API and the static web app)
+│   ├── models.py                 # Product, Receipt, ReceiptItem, ConsumptionEvent, UserProfile
+│   ├── ocr.py                    # Tesseract + receipt line parsing
+│   ├── matching.py               # Local fuzzy match with an Open Food Facts fallback
+│   ├── openfoodfacts_client.py   # Open Food Facts API client
+│   ├── nutrition.py              # Calorie/macro maths and the daily balance
 │   └── routers/                  # Endpoints: receipts, consumption, nutrition
 ├── web/
-│   ├── index.html                 # Página única: escanear / despensa / balance de hoy
-│   ├── style.css                  # Diseño mobile-first, claro/oscuro automático
-│   ├── app.js                     # Llamadas a la API (fetch), sin frameworks
-│   └── manifest.json              # Permite "Añadir a pantalla de inicio" en el móvil
+│   ├── index.html                # Single page: scan / pantry / today's balance
+│   ├── style.css                 # Mobile-first, automatic light and dark
+│   ├── app.js                    # Plain fetch calls, no frameworks
+│   └── manifest.json             # Enables "Add to Home Screen" on a phone
 ├── config/
-│   └── profile.yaml               # Tus objetivos calóricos y restricciones
+│   └── profile.yaml              # Your calorie targets and dietary restrictions
 ├── docs/
-│   ├── architecture.md            # Decisiones de arquitectura y scope de la Fase 1
-│   └── database_schema.md         # Esquema ER completo
-└── data/                          # DB SQLite + fotos de tickets (NO se sube a git)
+│   ├── architecture.md           # Architecture decisions and Phase 1 scope
+│   └── database_schema.md        # Full ER schema
+└── data/                         # SQLite DB + receipt photos (never committed)
 ```
 
-## 🚀 Cómo usarlo
+## 🚀 Running it
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# Tesseract debe estar instalado en el sistema (macOS):
-brew install tesseract tesseract-lang   # tesseract-lang añade el paquete de checo (ces)
+# Tesseract must be installed system-wide (macOS):
+brew install tesseract tesseract-lang   # tesseract-lang brings the Czech model (ces)
 
 uvicorn backend.main:app --reload
 ```
 
-Abre **http://localhost:8000** en el navegador (del portátil o del móvil, si están en la misma
-red usando la IP del Mac en vez de `localhost`). Un único proceso sirve la API y la página.
+Open **http://localhost:8000**, from the laptop or from a phone on the same network using the
+Mac's IP instead of `localhost`. A single process serves both the API and the page.
 
-📱 **Desde el móvil**: abre la URL en Safari/Chrome y usa "Añadir a pantalla de inicio" — queda
-como un icono más, a pantalla completa, sin barra de navegador. El botón de subir foto abre
-directamente la cámara del teléfono.
+📱 **From a phone**: open the URL in Safari or Chrome and use "Add to Home Screen". It behaves
+like an installed app, full screen, no browser chrome, and the upload button opens the camera
+directly.
 
-Edita `config/profile.yaml` con tus objetivos calóricos antes del primer arranque; el backend
-siembra tu perfil de usuario a partir de ese fichero.
+Edit `config/profile.yaml` with your own calorie targets before the first run; the backend
+seeds the user profile from that file.
 
-## 🧪 Estado actual (Fase 1 / MVP)
+## 🧪 Current state (Phase 1 / MVP)
 
-- [x] OCR + parsing de líneas de ticket (regex, formato checo)
-- [x] Fuzzy matching contra Open Food Facts con caché local
-- [x] Registro de consumo y descuento de existencias
-- [x] Balance diario de calorías y macros
-- [x] Web móvil de una sola página (escanear / despensa / balance), instalable en pantalla de inicio
-- [ ] Validado con tickets reales checos (Albert/Billa/Lidl/Tesco) — **pendiente**
-- [ ] Recomendaciones de compra semanales — Fase 2
+- [x] OCR and receipt line parsing (regex, Czech receipt format)
+- [x] Fuzzy matching against Open Food Facts with a local cache
+- [x] Consumption logging and stock drawdown
+- [x] Daily calorie and macro balance
+- [x] Single-page mobile web app (scan / pantry / balance), installable to the home screen
+- [ ] Validated against real Czech receipts (Albert, Billa, Lidl, Tesco) — **pending**
+- [ ] Weekly shopping recommendations — Phase 2
 
-Ver [ROADMAP.md](ROADMAP.md) para el detalle.
+See [ROADMAP.md](ROADMAP.md) for the detail.
 
-## 🔒 Privacidad
+## 🔒 Data and privacy
 
-- Repo pensado como privado: contiene tus objetivos nutricionales personales en
-  `config/profile.yaml`.
-- Las fotos de tickets y la base de datos SQLite viven en `data/`, que está en `.gitignore` y
-  nunca se sube al repositorio.
+Nothing personal is committed. Receipt photos and the SQLite database live in `data/`, which is
+listed in `.gitignore` and never leaves the machine. `config/profile.yaml` holds nothing but
+calorie and macro targets, and is meant to be edited to your own.
 
-## 📝 Licencia
+## 📝 Licence
 
 [MIT](LICENSE)
