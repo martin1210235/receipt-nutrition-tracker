@@ -24,15 +24,15 @@ semanas por una sola persona:
 
 ```mermaid
 flowchart LR
-    photo["📷 Foto del ticket"] --> ocr["🔤 OCR<br/>(Tesseract, ces+eng)"]
-    ocr --> parser["✂️ Parser de líneas<br/>(regex por línea)"]
-    parser --> matcher["🔍 Fuzzy match<br/>(rapidfuzz)"]
-    matcher -->|match local| db[("🗄️ SQLite<br/>products")]
-    matcher -->|sin match| off["🌐 Open Food Facts API"]
+    photo["Foto del ticket"] --> ocr["OCR<br/>(Tesseract, ces+eng)"]
+    ocr --> parser["Parser de líneas<br/>(regex por línea)"]
+    parser --> matcher["Fuzzy match<br/>(rapidfuzz)"]
+    matcher -->|match local| db[("SQLite<br/>products")]
+    matcher -->|sin match| off["Open Food Facts API"]
     off --> db
-    db --> item["📦 ReceiptItem<br/>(cantidad restante)"]
-    item -->|"me comí X"| consume["🍽️ ConsumptionEvent"]
-    consume --> balance["📊 Balance diario<br/>(kcal + macros)"]
+    db --> item["ReceiptItem<br/>(cantidad restante)"]
+    item -->|"me comí X"| consume["ConsumptionEvent"]
+    consume --> balance["Balance diario<br/>(kcal + macros)"]
 ```
 
 ## Componentes
