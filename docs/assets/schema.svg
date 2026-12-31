@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .hd { fill: #ffffff; font-size: 16px; font-weight: 800; }
+      .f { fill: #cbd5e1; font-size: 13px; font-family: Menlo, Consolas, monospace; }
+      .pk { fill: #fbbf24; font-size: 11px; font-weight: 800; }
+      .fk { fill: #38bdf8; font-size: 11px; font-weight: 800; }
+      .rel { stroke: #94a3b8; stroke-width: 2; fill: none; }
+      .card { fill: #10211b; stroke-width: 2; }
+      .lab { fill: #94a3b8; font-size: 12.5px; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#0b1a14"/>
+
+  <!-- Receipt -->
+  <rect x="40" y="40" width="250" height="170" rx="12" class="card" stroke="#34d399"/>
+  <rect x="40" y="40" width="250" height="38" rx="12" fill="#14532d"/><rect x="40" y="66" width="250" height="12" fill="#14532d"/>
+  <text x="58" y="65" class="hd">Receipt</text>
+  <text x="58" y="104" class="pk">PK</text><text x="86" y="104" class="f">id</text>
+  <text x="86" y="128" class="f">store_name</text><text x="86" y="152" class="f">purchase_date</text>
+  <text x="86" y="176" class="f">image_path</text><text x="86" y="200" class="f">raw_ocr_text</text>
+
+  <!-- Product -->
+  <rect x="40" y="330" width="250" height="200" rx="12" class="card" stroke="#fbbf24"/>
+  <rect x="40" y="330" width="250" height="38" rx="12" fill="#713f12"/><rect x="40" y="356" width="250" height="12" fill="#713f12"/>
+  <text x="58" y="355" class="hd">Product</text>
+  <text x="58" y="394" class="pk">PK</text><text x="86" y="394" class="f">id</text>
+  <text x="86" y="416" class="f">barcode, name, brand</text><text x="86" y="438" class="f">source (local / OFF)</text>
+  <text x="86" y="460" class="f">calories_per_100</text><text x="86" y="482" class="f">protein_per_100</text>
+  <text x="86" y="504" class="f">carbs / fat _per_100</text>
+
+  <!-- ReceiptItem -->
+  <rect x="470" y="170" width="270" height="200" rx="12" class="card" stroke="#38bdf8"/>
+  <rect x="470" y="170" width="270" height="38" rx="12" fill="#0c4a6e"/><rect x="470" y="196" width="270" height="12" fill="#0c4a6e"/>
+  <text x="488" y="195" class="hd">ReceiptItem</text>
+  <text x="488" y="234" class="pk">PK</text><text x="516" y="234" class="f">id</text>
+  <text x="488" y="256" class="fk">FK</text><text x="516" y="256" class="f">receipt_id</text>
+  <text x="488" y="278" class="fk">FK</text><text x="516" y="278" class="f">product_id</text>
+  <text x="516" y="300" class="f">raw_text</text><text x="516" y="322" class="f">quantity_bought</text>
+  <text x="516" y="344" class="f">quantity_remaining</text><text x="516" y="364" class="f">match_confidence</text>
+
+  <!-- ConsumptionEvent -->
+  <rect x="910" y="170" width="250" height="200" rx="12" class="card" stroke="#a78bfa"/>
+  <rect x="910" y="170" width="250" height="38" rx="12" fill="#4c1d95"/><rect x="910" y="196" width="250" height="12" fill="#4c1d95"/>
+  <text x="928" y="195" class="hd">ConsumptionEvent</text>
+  <text x="928" y="234" class="pk">PK</text><text x="956" y="234" class="f">id</text>
+  <text x="928" y="256" class="fk">FK</text><text x="956" y="256" class="f">receipt_item_id</text>
+  <text x="956" y="278" class="f">quantity_consumed</text><text x="956" y="300" class="f">calories, protein_g</text>
+  <text x="956" y="322" class="f">carbs_g, fat_g</text><text x="956" y="344" class="f">consumed_at</text>
+
+  <!-- UserProfile -->
+  <rect x="910" y="420" width="250" height="110" rx="12" class="card" stroke="#64748b"/>
+  <rect x="910" y="420" width="250" height="38" rx="12" fill="#334155"/><rect x="910" y="446" width="250" height="12" fill="#334155"/>
+  <text x="928" y="445" class="hd">UserProfile</text>
+  <text x="956" y="482" class="f">daily_*_target</text><text x="956" y="506" class="f">dietary_restrictions</text>
+
+  <!-- relations with crow's feet -->
+  <path class="rel" d="M290 125H380V230H466"/>
+  <path class="rel" d="M454 222L466 230L454 238"/>
+  <text x="300" y="116" class="lab">1 receipt has many items</text>
+  <path class="rel" d="M290 430H380V320H466"/>
+  <path class="rel" d="M454 312L466 320L454 328"/>
+  <text x="300" y="452" class="lab">1 product, many items</text>
+  <path class="rel" d="M740 270H906"/>
+  <path class="rel" d="M894 262L906 270L894 278"/>
+  <text x="756" y="258" class="lab">1 item, many meals</text>
+  <path class="rel" d="M1035 370V416" stroke-dasharray="4 5"/>
+  <text x="1046" y="398" class="lab">targets for the balance</text>
+
+  <rect x="470" y="420" width="400" height="110" rx="12" fill="#10243a" stroke="#1e4766"/>
+  <text x="490" y="450" fill="#e2e8f0" font-size="14" font-weight="700">Design choices</text>
+  <text x="490" y="474" fill="#a8b8c8" font-size="13">Nutrition stored per 100 g, the Open Food Facts unit</text>
+  <text x="490" y="494" fill="#a8b8c8" font-size="13">Stock lives on the item: quantity_remaining</text>
+  <text x="490" y="514" fill="#a8b8c8" font-size="13">raw_text and match_confidence kept for review</text>
+</svg>

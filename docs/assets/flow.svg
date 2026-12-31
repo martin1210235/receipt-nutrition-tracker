@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+    <style>
+      .ln { stroke: #94a3b8; stroke-width: 2; fill: none; stroke-dasharray: 5 6; animation: f 1.5s linear infinite; }
+      @keyframes f { to { stroke-dashoffset: -22; } }
+      .h { font-size: 14px; font-weight: 800; letter-spacing: 2px; }
+      .t { fill: #f1f5f9; font-size: 15px; font-weight: 700; }
+      .s { fill: #a8b8c8; font-size: 12.5px; }
+      .c { fill: #64748b; font-size: 12px; font-family: Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="1200" height="470" rx="18" fill="#0b1a14"/>
+
+  <text x="40" y="42" class="h" fill="#34d399">1  SCAN A RECEIPT</text>
+  <text x="1160" y="42" class="c" text-anchor="end">POST /receipts/scan</text>
+  <rect x="40" y="60" width="160" height="96" rx="12" fill="#13261f" stroke="#334155" stroke-width="2"/>
+  <text x="58" y="96" class="t">Photo</text><text x="58" y="120" class="s">phone camera</text><text x="58" y="140" class="s">or upload</text>
+  <rect x="230" y="60" width="180" height="96" rx="12" fill="#0f3326" stroke="#34d399" stroke-width="2"/>
+  <text x="248" y="96" class="t">Preprocess + OCR</text><text x="248" y="120" class="s">grayscale, contrast</text><text x="248" y="140" class="c">ocr.py · ces+eng</text>
+  <rect x="440" y="60" width="180" height="96" rx="12" fill="#0f3326" stroke="#34d399" stroke-width="2"/>
+  <text x="458" y="96" class="t">Parse lines</text><text x="458" y="120" class="s">regex: name, qty, price</text><text x="458" y="140" class="s">skips totals and VAT</text>
+  <rect x="650" y="60" width="230" height="96" rx="12" fill="#0f3326" stroke="#34d399" stroke-width="2"/>
+  <text x="668" y="96" class="t">Local fuzzy match</text><text x="668" y="120" class="s">rapidfuzz token_sort_ratio</text><text x="668" y="140" class="s">against known products</text>
+  <path class="ln" d="M200 108H226" marker-end="url(#a)"/><path class="ln" d="M410 108H436" marker-end="url(#a)"/><path class="ln" d="M620 108H646" marker-end="url(#a)"/>
+
+  <!-- decision -->
+  <path d="M960 70l58 38-58 38-58-38z" fill="#3a2a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="960" y="104" class="t" text-anchor="middle" font-size="13">score</text>
+  <text x="960" y="121" class="t" text-anchor="middle" font-size="13">&#8805; 75?</text>
+  <path class="ln" d="M880 108H898" marker-end="url(#a)"/>
+  <text x="1030" y="98" class="s" fill="#86efac">yes</text>
+  <path class="ln" d="M1018 108H1060V200" marker-end="url(#a)"/>
+  <text x="972" y="168" class="s">no</text>
+  <path class="ln" d="M960 146V196" marker-end="url(#a)"/>
+  <rect x="860" y="200" width="200" height="80" rx="12" fill="#3a2a0c" stroke="#fbbf24" stroke-width="2"/>
+  <text x="878" y="232" class="t">Open Food Facts</text><text x="878" y="256" class="s">search, then cache locally</text>
+  <rect x="1070" y="200" width="100" height="80" rx="12" fill="#0f3326" stroke="#34d399" stroke-width="2"/>
+  <text x="1086" y="236" class="t">Product</text><text x="1086" y="258" class="s">found</text>
+  <path class="ln" d="M1060 240H1066" marker-end="url(#a)"/>
+
+  <!-- save -->
+  <path class="ln" d="M1120 280V320H604" marker-end="url(#a)"/><path class="ln" d="M960 280V320"/>
+  <path d="M440 300v44c0 10 40 18 80 18s80-8 80-18v-44" fill="#0b3a5c" stroke="#38bdf8"/>
+  <ellipse cx="520" cy="300" rx="80" ry="16" fill="#11507d" stroke="#38bdf8"/>
+  <text x="520" y="336" class="t" text-anchor="middle">SQLite</text>
+  <text x="520" y="354" class="s" text-anchor="middle">Receipt + ReceiptItems</text>
+
+  <line x1="40" y1="190" x2="820" y2="190" stroke="#1f3d32"/>
+  <text x="40" y="226" class="h" fill="#38bdf8">2  LOG WHAT YOU EAT</text>
+  <text x="40" y="246" class="c">POST /consumption</text>
+  <rect x="40" y="262" width="180" height="86" rx="12" fill="#13261f" stroke="#334155" stroke-width="2"/>
+  <text x="58" y="296" class="t">"I ate 150 g"</text><text x="58" y="320" class="s">of an item in the pantry</text>
+  <rect x="250" y="262" width="160" height="86" rx="12" fill="#0b2d45" stroke="#38bdf8" stroke-width="2"/>
+  <text x="268" y="296" class="t">Draw down stock</text><text x="268" y="320" class="s">quantity_remaining</text>
+  <path class="ln" d="M220 305H246" marker-end="url(#a)"/>
+  <path class="ln" d="M410 316H436" marker-end="url(#a)"/>
+
+  <line x1="40" y1="384" x2="1160" y2="384" stroke="#1f3d32"/>
+  <text x="40" y="418" class="h" fill="#a78bfa">3  SEE THE DAY</text>
+  <text x="40" y="440" class="c">GET /nutrition/daily-balance</text>
+  <rect x="330" y="398" width="830" height="52" rx="12" fill="#211a3a" stroke="#a78bfa" stroke-width="2"/>
+  <text x="350" y="430" fill="#e9d5ff" font-size="14.5">Sum of today's ConsumptionEvents against the targets in the user profile: calories, protein, carbs and fat</text>
+</svg>
