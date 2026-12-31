@@ -41,6 +41,14 @@ I built it during a year abroad in Prague, so the first parser is tuned for **Cz
 | **Consume** | A meal takes its amount out of `quantity_remaining` and stores the calories and macros it adds | `backend/nutrition.py` |
 | **Balance** | The day's meals are added up and compared with the targets in the user profile | `backend/nutrition.py` |
 
+### Parsing a receipt
+
+The OCR returns plain text. The parser turns each item line into a structured row and drops everything that is not a product:
+
+<p align="center">
+  <img src="docs/assets/parsing.svg" alt="Czech receipt lines parsed into name, quantity, unit price and total, with total, VAT and cash lines skipped" width="100%">
+</p>
+
 ## Data model
 
 Five tables in SQLite, mapped with the SQLAlchemy ORM. The key idea is to keep **what was bought** (the receipt), **what it is** (the product) and **what was eaten** (the meal) apart, and link them with foreign keys.
